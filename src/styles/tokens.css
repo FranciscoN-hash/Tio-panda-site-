@@ -1,0 +1,34 @@
+:root {
+  /* Marca (extraída do portfólio PDF) */
+  --c-night: #07120c;
+  --c-forest: #0f4d2a;
+  --c-leaf: #6fcf2c;
+  --c-amber: #f59e0b;
+  --c-bone: #f1efe6;
+  --c-muted: #9db3a3;
+  /* Códigos de missão (PDF p.1) */
+  --c-protect: #6fcf2c;
+  --c-prevent: #2f80ed;
+  --c-save: #e5383b;
+
+  /* Canais RGB das mesmas cores: o Tailwind 3 só gera `bone/60`, `night/90`... com canais separados. Manter em sincronia com os hex acima. */
+  --c-night-rgb: 7 18 12;
+  --c-forest-rgb: 15 77 42;
+  --c-leaf-rgb: 111 207 44;
+  --c-amber-rgb: 245 158 11;
+  --c-bone-rgb: 241 239 230;
+  --c-protect-rgb: 111 207 44;
+  --c-prevent-rgb: 47 128 237;
+  --c-save-rgb: 229 56 59;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --space-section: clamp(6rem, 14vh, 12rem);
+  --max-w: 1280px;
+}
+
+:root {
+  /* Fontes: pendência #4 (fonte oficial do logo). Stack de sistema até lá. */
+  --font-display: 'Arial Black', 'Helvetica Neue', Arial, sans-serif;
+  --weight-display: 800;
+  --font-body: ui-sans-serif, 'Helvetica Neue', Arial, sans-serif;
+}

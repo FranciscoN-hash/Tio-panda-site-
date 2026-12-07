@@ -1,0 +1,19 @@
+.root { position: relative; min-height: 100svh; display: grid; align-items: center; overflow: hidden; }
+.background { position: absolute; inset: -12% 0; overflow: hidden; }
+.background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(5, 14, 8, .91) 0%, rgba(5, 14, 8, .72) 38%, rgba(5, 14, 8, .28) 100%),
+    linear-gradient(0deg, rgba(5, 14, 8, .58) 0%, transparent 40%);
+}
+.lineMask { display: block; overflow: hidden; padding-bottom: .08em; }
+/* mesma regra "vertical" da cena 3D (sceneScroll.isPortrait): celular ou tela mais alta que larga */
+@media (max-width: 767px), (max-aspect-ratio: 19/20) {
+  .root { align-items: start; }
+  .background::after {
+    background: linear-gradient(180deg, rgba(5, 14, 8, .78) 0%, rgba(5, 14, 8, .62) 58%, rgba(5, 14, 8, .4) 100%);
+  }
+}

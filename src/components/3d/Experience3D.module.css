@@ -1,0 +1,33 @@
+.root { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.glow {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(60% 50% at 75% 35%, rgba(245, 158, 11, 0.14), transparent 70%),
+    radial-gradient(70% 60% at 20% 80%, rgba(15, 77, 42, 0.55), transparent 70%),
+    var(--c-night);
+}
+.staticPanda {
+  position: absolute;
+  z-index: 1;
+  right: max(1rem, calc((100vw - var(--max-w)) / 2));
+  bottom: 0;
+  width: min(50vw, 680px);
+  height: 92svh;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition: opacity .65s ease, transform .65s ease;
+}
+.staticPandaVisible { opacity: .34; transform: translateY(0); }
+@media (max-width: 767px) {
+  .staticPanda {
+    right: max(0px, calc((100% - 480px) / 2));
+    width: min(100%, 480px);
+    height: 72svh;
+  }
+  .staticPanda :global(img) { object-fit: contain; }
+  .staticPandaVisible { opacity: .24; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .staticPanda { transform: none; transition: none; }
+}

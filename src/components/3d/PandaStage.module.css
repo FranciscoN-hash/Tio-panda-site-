@@ -1,0 +1,19 @@
+.stage { position: relative; width: 100%; height: 100%; display: grid; place-items: center; perspective: 1100px; }
+.glow {
+  position: absolute; width: 85%; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(245, 158, 11, 0.32), rgba(245, 158, 11, 0) 70%);
+  filter: blur(10px);
+}
+.figure { position: relative; width: min(100%, 640px); aspect-ratio: 916 / 880; transform-style: preserve-3d; will-change: transform; cursor: pointer; }
+.shadow {
+  position: absolute; left: 18%; right: 18%; bottom: -4%; height: 8%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.55), transparent);
+  filter: blur(6px);
+}
+.bubble {
+  position: absolute; top: 4%; left: -2%; max-width: 15rem; padding: .75rem 1rem;
+  border-radius: 1.25rem 1.25rem 1.25rem .25rem; background: var(--c-bone); color: var(--c-night);
+  font-weight: 700; font-size: .95rem; line-height: 1.25; opacity: 0; pointer-events: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+}
+@media (max-width: 767px) { .bubble { left: auto; right: 2%; top: 0; font-size: .85rem; max-width: 11rem; } }

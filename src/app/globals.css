@@ -1,0 +1,31 @@
+@import '../styles/tokens.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { background: var(--c-night); color: var(--c-bone); }
+body { font-family: var(--font-body), system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+:focus-visible { outline: 2px solid var(--c-amber); outline-offset: 3px; border-radius: 4px; }
+::selection { background: var(--c-amber); color: var(--c-night); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+.skip-link { position: absolute; left: -999px; top: 0; z-index: 100; background: var(--c-amber); color: var(--c-night); padding: .75rem 1rem; }
+.skip-link:focus { left: 1rem; top: 1rem; }
+
+.font-display { font-weight: var(--weight-display); letter-spacing: -0.02em; }
+
+/* Âncoras: o header fixo não cobre o título da seção (vale também sem Lenis). */
+section[id] { scroll-margin-top: 4.5rem; }
+/* Mascote em imagem fica oculto até o site decidir entre 3D e fallback (evita piscar). */
+[data-scene-pending='true'] { visibility: hidden; }
+
+/* Reveals: ocultos até o GSAP revelar (só com JS e sem movimento reduzido). */
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-reveal],
+  html.js [data-partner-card] { opacity: 0; }
+}
